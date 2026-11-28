@@ -24,8 +24,8 @@ export function DateLabel({ value, full = false }) {
   const date = new Date(value);
   return <time dateTime={date.toISOString()}>{new Intl.DateTimeFormat('pt-BR', { dateStyle: full?'long':'medium', ...(full?{timeStyle:'short'}:{}), timeZone:'America/Fortaleza' }).format(date)}</time>;
 }
-export function PageIntro({ eyebrow, title, children }) {
-  return <section className="page-intro"><div className="container"><div className="eyebrow"><span/>{eyebrow}</div><h1>{title}</h1><p>{children}</p></div></section>;
+export function PageIntro({ title, children }) {
+  return <section className="page-intro"><div className="container"><h1>{title}</h1><p>{children}</p></div></section>;
 }
 export function useFeedback() {
   const [busy,setBusy]=useState(false), [notice,setNotice]=useState({});

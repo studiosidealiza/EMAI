@@ -14,7 +14,6 @@ Inventário gerado por npm run docs:update. As funções de cada arquivo são ex
 | app/globals.css | css |
 | app/guia/page.js | js |
 | app/layout.js | js |
-| app/loading.js | js |
 | app/not-found.js | js |
 | app/oficinas/page.js | js |
 | app/page.js | js |

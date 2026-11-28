@@ -42,3 +42,8 @@
 - Hover/foco anima apenas os arcos do Wi-Fi, com degradê e aumento de 1%.
 - Carregamento de rotas e da administração usa logo grande centralizada, vazada e com preenchimento ascendente.
 - Atualizados estilos responsivos e alternativa para movimento reduzido.
+
+## 2026-11-28 — Feedback da terceira entrega
+- Padronizadas as duas ações de abertura e alinhada a seção institucional.
+- Simplificados títulos e removidos rótulos e numeração decorativa da interface pública.
+- Removida a tela com a logo animada das transições entre páginas.
