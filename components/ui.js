@@ -11,8 +11,8 @@ export function Notice({ message, error = false, warning = false }) {
   if (!message) return null;
   return <div className={`notice ${error?'error':warning?'warning':'success'}`} role={error?'alert':'status'}>{message}</div>;
 }
-export function Submit({ busy, children, ...props }) {
-  return <button className="button primary" type="submit" disabled={busy} {...props}>{busy?'Aguarde…':children}{!busy&&<Icon name="arrow" size={17}/>}</button>;
+export function Submit({ busy, children, showIcon = true, ...props }) {
+  return <button className="button primary" type="submit" disabled={busy} {...props}>{busy?'Aguarde…':children}{!busy && showIcon && <Icon name="arrow" size={17}/>}</button>;
 }
 export function Field({ label, as: Tag = 'input', children, hint, ...props }) {
   return <label className={`field ${props.type==='checkbox'?'check-field':''}`}><span>{label}{props.required&&<span className="required"> *</span>}</span><Tag {...props}>{children}</Tag>{hint&&<small>{hint}</small>}</label>;

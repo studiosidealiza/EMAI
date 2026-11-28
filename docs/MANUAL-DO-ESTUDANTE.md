@@ -464,3 +464,8 @@ As instâncias sobre fundos escuros preservam as letras brancas; no cabeçalho e
 
 ### Refinamento visual da terceira entrega
 Na home, as duas ações de abertura compartilham o estilo de botão primário, o mesmo ícone e dimensões consistentes. Os títulos públicos passam a identificar as seções diretamente. Foram retirados rótulos complementares e números decorativos. A navegação pública não monta uma tela de carregamento com a logo.
+
+### Home e identidade visual pública
+A hero em `components/HomeHero.js` apresenta três destaques selecionados manualmente: Oficinas, Guia e Fórum. A chamada e o botão ficam à esquerda. A descrição da seção selecionada fica à direita e passa para baixo em telas pequenas. Os textos administráveis da apresentação da home ficam em Sobre o EMAI.
+
+O arquivo `app/public-site.css` reúne a paleta, a tipografia e o layout compartilhados pelas páginas públicas. O Guia usa capa e ações do PDF ao lado da lista de capítulos. O Fórum reúne busca e filtros acima das publicações. Oficinas usa abas para separar solicitação de oficina e inscrição em uma vaga.

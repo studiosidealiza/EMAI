@@ -18,8 +18,10 @@ Inventário gerado por npm run docs:update. As funções de cada arquivo são ex
 | app/oficinas/page.js | js |
 | app/page.js | js |
 | app/privacidade/page.js | js |
+| app/public-site.css | css |
 | components/Admin.js | js |
 | components/Forum.js | js |
+| components/HomeHero.js | js |
 | components/Icon.js | js |
 | components/Logo.js | js |
 | components/LogoLoader.js | js |

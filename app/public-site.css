@@ -1,0 +1,229 @@
+/* Identidade pública do EMAI, baseada na referência da nova home. */
+.public-site {
+  --accent: #1b62cf;
+  --accent-hover: #124da9;
+  --canvas: #edeaf3;
+  --surface: #f8f7fb;
+  --paper: var(--canvas);
+  --soft: var(--surface);
+  --ink: #191724;
+  --muted: #524e64;
+  --line: #d3cddd;
+  --navy: var(--ink);
+  --blue: var(--accent);
+  --blue-dark: var(--accent-hover);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--canvas);
+  color: var(--ink);
+  font-size: 1rem;
+}
+
+.public-site > main { flex: 1; }
+.public-site .container { width: min(1240px, calc(100% - 2 * clamp(24px, 8.6vw, 132px))); }
+.public-site h1 { font-size: clamp(2rem, 3.1vw, 3.25rem); }
+.public-site h2 { font-size: clamp(1.35rem, 2.35vw, 2.25rem); }
+.public-site h3 { font-size: 1.15rem; }
+.public-site .site-header { border: 0; background: var(--canvas); }
+.public-site .site-header .container { width: min(1320px, calc(100% - 2 * clamp(24px, 7vw, 108px))); }
+.public-site .nav-wrap { min-height: 88px; }
+.public-site .site-header .emai-logo { width: 124px; height: auto; color: var(--accent); }
+.public-site .navigation { gap: clamp(18px, 3.2vw, 50px); }
+.public-site .navigation > a {
+  min-height: 44px;
+  color: var(--ink);
+  font-size: .875rem;
+  font-weight: 500;
+  letter-spacing: .035em;
+  text-transform: uppercase;
+}
+.public-site .navigation > a:is(.active, :hover) { color: var(--accent-hover); }
+.public-site .navigation > a.active { font-weight: 700; }
+.public-site .navigation > a.active::after { content: none; }
+.public-site .mobile-menu { color: var(--accent); }
+
+.public-site .button.primary {
+  min-height: 46px;
+  padding: 12px 24px;
+  background: var(--accent);
+  border-radius: 10px;
+  font-size: .875rem;
+  font-weight: 600;
+}
+.public-site .button.primary:hover { background: var(--accent-hover); transform: none; }
+.public-site .text-link { color: var(--accent-hover); font-size: .925rem; }
+
+/* Home */
+.home-hero {
+  min-height: clamp(440px, 35vw, 580px);
+  display: grid;
+  grid-template-rows: 1fr auto;
+  padding: clamp(62px, 7.1vw, 118px) 0 clamp(42px, 5vw, 78px);
+}
+.home-hero-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(36px, 8vw, 128px);
+}
+.public-site .home-hero h1 {
+  max-inline-size: 22ch;
+  color: var(--accent);
+  font-size: clamp(1.9rem, 2.7vw, 2.75rem);
+  font-weight: 400;
+  line-height: 1.14;
+  letter-spacing: -.04em;
+}
+.home-hero h1 strong { font-weight: 800; text-transform: uppercase; }
+.home-hero-main .button { min-width: 170px; margin-top: 28px; text-transform: uppercase; }
+.home-hero-detail {
+  align-self: start;
+  width: min(100%, 345px);
+  margin-top: 5px;
+  padding: 5px 0 5px clamp(16px, 2.3vw, 34px);
+  border-left: 2px solid #9bb8eb;
+}
+.public-site .home-hero-detail h2 {
+  margin-bottom: 11px;
+  color: var(--accent-hover);
+  font-size: 1.05rem;
+  font-weight: 650;
+  line-height: 1.35;
+  letter-spacing: 0;
+}
+.home-hero-detail p { margin: 0; font-size: 1rem; line-height: 1.65; }
+.home-hero-controls {
+  display: flex;
+  justify-content: center;
+  gap: 1px;
+  margin-top: 36px;
+}
+.home-hero-controls button {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  min-width: 30px;
+  min-height: 44px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+}
+.home-hero-controls button span { width: 9px; height: 9px; border-radius: 50%; background: #918aa4; }
+.home-hero-controls button[aria-pressed="true"] span { background: var(--accent); }
+.home-about { padding-bottom: clamp(64px, 8vw, 120px); }
+.home-about > h2 { margin-bottom: clamp(26px, 4vw, 54px); font-weight: 500; }
+.home-about-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(28px, 8vw, 120px);
+}
+.public-site .home-about-content h3 { max-width: 26ch; margin-bottom: 20px; font-size: clamp(1.3rem, 2vw, 1.9rem); }
+.home-about-content p:last-child { margin-bottom: 0; }
+
+/* Páginas internas */
+.public-site .page-intro { padding: clamp(55px, 7vw, 108px) 0 40px; background: transparent; border: 0; }
+.public-site .page-intro h1 { color: var(--accent-hover); font-weight: 550; }
+.public-site .page-intro p { max-width: 610px; margin: 16px 0 0; font-size: 1rem; }
+.public-site .section { padding-block: 28px clamp(68px, 8vw, 112px); }
+.public-site .guide-page-grid {
+  grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr);
+  gap: clamp(32px, 7vw, 105px);
+  align-items: start;
+}
+.public-site .guide-aside {
+  align-items: flex-start;
+  padding: clamp(20px, 3vw, 40px);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+.public-site .guide-cover { width: min(100%, 240px); margin: 0; border: 0; box-shadow: 0 8px 18px #22184520; }
+.public-site .guide-aside p { margin: 0; font-size: .875rem; text-align: left; }
+.guide-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.public-site .chapter-list { margin-top: 24px; }
+.public-site .chapter-list summary { min-height: 60px; padding: 15px 0; }
+.public-site .chapter-list summary h3 { font-size: 1rem; letter-spacing: -.01em; }
+.public-site .chapter-list summary svg { color: var(--accent); }
+.public-site .chapter-body { padding: 0 32px 20px 0; }
+.public-site .chapter-body p { font-size: 1rem; }
+.guide-extras { margin: 24px 0 0; font-size: .875rem; }
+
+.public-site .forum-layout { display: block; }
+.forum-tools { display: grid; gap: 16px; margin: 0 0 26px; }
+.public-site .search-input { width: min(100%, 480px); margin: 0; background: var(--surface); color: var(--accent-hover); border-radius: 10px; }
+.public-site .search-input input { font-size: 1rem; }
+.public-site .category-list { flex-direction: row; flex-wrap: wrap; gap: 9px; }
+.public-site .category-list button {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  min-height: 44px;
+  padding: 9px 14px;
+  color: var(--ink);
+  font-size: .875rem;
+  overflow-wrap: anywhere;
+}
+.public-site .category-list button[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: white;
+}
+.public-site .forum-post { background: var(--surface); border-radius: 12px; padding: clamp(20px, 4vw, 42px); }
+.public-site .forum-post h2 { margin-bottom: 14px; color: var(--accent-hover); }
+.public-site .post-heading { font-size: .875rem; }
+.public-site .post-body { max-width: 75ch; font-size: 1rem; }
+.public-site .empty { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.public-site .empty-icon { color: var(--accent); }
+.public-site .empty p { font-size: 1rem; }
+
+.public-site .tabs { flex-wrap: wrap; gap: 10px; margin-bottom: 28px; padding-bottom: 16px; border-color: var(--line); }
+.public-site .tabs > button {
+  min-height: 46px;
+  padding: 10px 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: .875rem;
+  font-weight: 600;
+}
+.public-site .tabs > button[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: white; }
+.public-site .tabs .tab-count { display: inline-flex; margin-left: 2px; flex-shrink: 0; }
+.public-site .form-layout { grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr); gap: clamp(24px, 6vw, 95px); }
+.public-site .form-layout aside > p { margin: 16px 0; max-width: 36ch; font-size: 1rem; line-height: 1.65; }
+.public-site :is(.form-card, .workshop-card, .modal) { border-radius: 12px; background: var(--surface); }
+.public-site .form-card-heading { margin-bottom: 22px; padding-bottom: 16px; }
+.public-site .form-card-heading p { font-size: .875rem; }
+.public-site :is(.field > span:first-child, .consent) { font-size: .875rem; color: var(--ink); }
+.public-site .field :is(input, select, textarea) { border-color: #c6bfd2; background: white; font-size: 1rem; }
+.public-site .field input::placeholder { color: #686477; }
+.public-site :is(.field small, .form-footnote) { color: var(--muted); font-size: .875rem; }
+.public-site .section-heading.compact p { font-size: 1rem; }
+.public-site :is(.icon-line, .registration-details p) { font-size: .875rem; }
+.public-site .badge { background: #e4edfb; color: var(--accent-hover); font-size: .875rem; }
+.public-site .badge.neutral { background: #e9e6ef; color: var(--muted); }
+
+.public-site .footer { background: #f6f6fa; }
+.public-site .footer-main { gap: clamp(22px, 4vw, 60px); }
+.public-site :is(.footer-main p, .footer-main > div:last-child > a, .footer-bottom, .footer-social > span) { font-size: .875rem; color: var(--muted); }
+.public-site .footer-label,
+.public-site .footer-social > span:first-child { padding-top: 0; font-size: .8125rem; }
+.public-site .footer-brand .emai-logo { width: 94px; height: auto; color: var(--accent-hover); }
+
+@media (max-width: 800px) {
+  .public-site .nav-wrap { min-height: 72px; }
+  .public-site .site-header .emai-logo { width: 104px; }
+  .public-site .navigation { top: 72px; gap: 0; background: var(--surface); }
+  .home-hero { min-height: auto; padding-top: 54px; padding-bottom: 44px; }
+  .home-hero-content, .home-about-content { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  .home-hero-content { grid-template-rows: minmax(145px, auto) minmax(138px, auto); }
+  .home-hero-controls { margin-top: 10px; }
+  .public-site :is(.guide-page-grid, .form-layout) { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  .public-site .guide-aside { width: min(100%, 440px); }
+  .public-site .form-layout aside > p { max-width: 60ch; }
+}
+
+@media (max-width: 460px) {
+  .public-site .form-row { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .public-site .form-card { padding: 18px; }
+  .public-site .footer-main { grid-template-columns: minmax(0, 1fr); }
+  .public-site .footer-social { flex-wrap: wrap; }
+}

@@ -47,3 +47,8 @@
 - Padronizadas as duas ações de abertura e alinhada a seção institucional.
 - Simplificados títulos e removidos rótulos e numeração decorativa da interface pública.
 - Removida a tela com a logo animada das transições entre páginas.
+
+## 2026-11-28 — Nova identidade visual pública
+- Aplicados o fundo lilás claro, o azul de destaque e o cabeçalho da referência.
+- Criada hero com três destaques e informação contextual à direita.
+- Adaptados o Guia, as Oficinas e o Fórum à nova identidade.
