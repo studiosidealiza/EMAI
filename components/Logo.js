@@ -15,15 +15,14 @@ const letters = [0, 1, 2, 5];
 const wifi = [3, 4, 6];
 const matrix = 'matrix(1.213589,0,0,1.213589,-6,146.797284)';
 
-function Shapes({ indices = paths.map((_, index) => index) }) {
+function Shapes({ indices }) {
   return <g transform={matrix}>{indices.map(index => <path key={index} d={paths[index]} />)}</g>;
 }
 
-export default function Logo({ loading = false, decorative = false }) {
+export default function Logo({ decorative = false }) {
   const id = useId().replace(/:/g, '');
   const gradientId = 'emai-gradient-' + id;
-  const clipId = 'emai-fill-' + id;
-  return <svg className={loading ? 'emai-logo emai-logo-loading' : 'emai-logo'} xmlns="http://www.w3.org/2000/svg" viewBox="0 240 1080 560" fill="currentColor" fillRule="evenodd" clipRule="evenodd"
+  return <svg className="emai-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 240 1080 560" fill="currentColor" fillRule="evenodd" clipRule="evenodd"
     role={decorative ? undefined : 'img'} aria-label={decorative ? undefined : 'EMAI'} aria-hidden={decorative || undefined} focusable="false">
     <defs>
       <linearGradient id={gradientId} x1="0%" y1="100%" x2="100%" y2="0%">
@@ -31,19 +30,11 @@ export default function Logo({ loading = false, decorative = false }) {
         <stop className="logo-stop logo-stop-two" offset="50%" stopColor="#38d9d0" />
         <stop className="logo-stop logo-stop-three" offset="100%" stopColor="#9470ef" />
       </linearGradient>
-      {loading && <clipPath id={clipId} clipPathUnits="userSpaceOnUse">
-        <rect className="logo-fill-reveal" x="0" y="240" width="1080" height="560" />
-      </clipPath>}
     </defs>
-    {loading ? <>
-      <g className="logo-loading-outline"><Shapes /></g>
-      <g clipPath={'url(#' + clipId + ')'} fill={'url(#' + gradientId + ')'}><Shapes /></g>
-    </> : <>
       <Shapes indices={letters} />
       <g className="logo-wifi">
         <Shapes indices={wifi} />
         <g className="logo-wifi-gradient" fill={'url(#' + gradientId + ')'}><Shapes indices={wifi} /></g>
       </g>
-    </>}
   </svg>;
 }

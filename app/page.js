@@ -1,5 +1,6 @@
 import Shell from '@/components/Shell';
 import HomeHero from '@/components/HomeHero';
+import { projectObjective } from '@/lib/content';
 import { pageData } from '@/lib/data';
 
 export const dynamic = 'force-dynamic';
@@ -21,6 +22,10 @@ export default async function Home() {
             <p>{content.about}</p>
             <p>{content.mission}</p>
           </div>
+        </div>
+        <div className="home-about-objective">
+          <h3>Objetivo do projeto</h3>
+          {projectObjective.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
         </div>
       </section>
     </Shell>

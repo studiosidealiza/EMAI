@@ -52,3 +52,10 @@
 - Aplicados o fundo lilás claro, o azul de destaque e o cabeçalho da referência.
 - Criada hero com três destaques e informação contextual à direita.
 - Adaptados o Guia, as Oficinas e o Fórum à nova identidade.
+
+## 2026-11-28 — Rotação da hero e entrada no painel
+- A hero alterna os destaques a cada cinco segundos e oferece controle de pausa.
+- Removida a tela de carregamento com a logo do painel administrativo.
+
+## 2026-11-28 — Objetivo do EMAI
+- Adicionado o texto institucional sobre os objetivos do projeto à seção Sobre o EMAI.

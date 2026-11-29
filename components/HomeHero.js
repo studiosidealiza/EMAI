@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 
 const slides = [
@@ -29,14 +29,28 @@ const slides = [
 
 export default function HomeHero() {
   const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [linkFocused, setLinkFocused] = useState(false);
   const slide = slides[active];
+
+  useEffect(() => {
+    if (paused || linkFocused) return;
+
+    const timer = window.setTimeout(() => {
+      setActive((active + 1) % slides.length);
+    }, 5000);
+
+    return () => window.clearTimeout(timer);
+  }, [active, paused, linkFocused]);
 
   return (
     <section className="home-hero container" aria-label="Destaques do EMAI">
-      <div className="home-hero-content" id="hero-destaque" aria-live="polite">
+      <div className="home-hero-content" id="hero-destaque" aria-live={paused || linkFocused ? 'polite' : 'off'}>
         <div className="home-hero-main">
           <h1>{slide.title}</h1>
-          <Link href={slide.href} className="button primary">{slide.label}</Link>
+          <Link href={slide.href} className="button primary" onFocus={() => setLinkFocused(true)} onBlur={() => setLinkFocused(false)}>
+            {slide.label}
+          </Link>
         </div>
         <div className="home-hero-detail">
           <h2>{slide.detailTitle}</h2>
@@ -44,18 +58,23 @@ export default function HomeHero() {
         </div>
       </div>
       <div className="home-hero-controls" role="group" aria-label="Selecionar destaque">
-        {slides.map(({ label }, index) => (
-          <button
-            type="button"
-            key={label}
-            aria-label={`Mostrar destaque de ${label}`}
-            aria-controls="hero-destaque"
-            aria-pressed={active === index}
-            onClick={() => setActive(index)}
-          >
-            <span aria-hidden="true" />
-          </button>
-        ))}
+        <div className="home-hero-dots">
+          {slides.map(({ label }, index) => (
+            <button
+              type="button"
+              key={label}
+              aria-label={`Mostrar destaque de ${label}`}
+              aria-controls="hero-destaque"
+              aria-pressed={active === index}
+              onClick={() => setActive(index)}
+            >
+              <span aria-hidden="true" />
+            </button>
+          ))}
+        </div>
+        <button type="button" className="home-hero-playback" aria-controls="hero-destaque" onClick={() => setPaused(value => !value)}>
+          {paused ? 'Retomar' : 'Pausar'}
+        </button>
       </div>
     </section>
   );

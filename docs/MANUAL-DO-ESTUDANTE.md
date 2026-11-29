@@ -457,8 +457,8 @@ O cabeçalho começa diretamente na navbar, em components/Shell.js. A faixa supe
 
 ### Logo interativa e carregamento
 components/Logo.js renderiza os traçados do SVG original inline, preservando a geometria. Os índices 0, 1, 2 e 5 representam as letras; 3, 4 e 6 são os arcos do Wi-Fi. No hover ou foco do link, somente os arcos recebem um degradê animado (azul, turquesa e violeta) e escala 1.01. As letras mantêm cor e tamanho. Cada instância usa useId para evitar conflito entre gradientes e recortes.
-components/LogoLoader.js centraliza a logo animada durante a consulta inicial da sessão administrativa. A navegação pública usa as transições do Next.js sem uma tela de carregamento com logo. O contorno fica vazado e um clipPath revela o preenchimento de baixo para cima em ciclos de 2,8 segundos. É um indicador de espera, sem medição percentual; desaparece quando o conteúdo fica disponível, sem atraso artificial.
-Os estilos estão no bloco Logo de app/globals.css. Altere os keyframes logo-color para ajustar as cores e logo-fill-up para ajustar o preenchimento. prefers-reduced-motion remove o movimento e mantém a logo parcialmente preenchida. A logo inline substitui as imagens de marca em Shell, Admin e na arte da home. public/logo.svg continua disponível como referência original.
+Na entrada do painel administrativo, a tela de acesso aparece enquanto a sessão é consultada. O botão de solicitar código é habilitado ao fim da consulta.
+Os estilos estão no bloco Logo de app/globals.css. Altere os keyframes logo-color para ajustar as cores. prefers-reduced-motion remove o movimento. A logo inline substitui as imagens de marca em Shell, Admin e na arte da home. public/logo.svg continua disponível como referência original.
 
 As instâncias sobre fundos escuros preservam as letras brancas; no cabeçalho e rodapé claros, as letras continuam azul-marinho. O efeito de degradê atua somente no Wi-Fi em ambos os contextos.
 
@@ -466,6 +466,8 @@ As instâncias sobre fundos escuros preservam as letras brancas; no cabeçalho e
 Na home, as duas ações de abertura compartilham o estilo de botão primário, o mesmo ícone e dimensões consistentes. Os títulos públicos passam a identificar as seções diretamente. Foram retirados rótulos complementares e números decorativos. A navegação pública não monta uma tela de carregamento com a logo.
 
 ### Home e identidade visual pública
-A hero em `components/HomeHero.js` apresenta três destaques selecionados manualmente: Oficinas, Guia e Fórum. A chamada e o botão ficam à esquerda. A descrição da seção selecionada fica à direita e passa para baixo em telas pequenas. Os textos administráveis da apresentação da home ficam em Sobre o EMAI.
+A hero em `components/HomeHero.js` alterna a cada cinco segundos entre Oficinas, Guia e Fórum. As bolinhas permitem escolher um slide, e o botão Pausar permite interromper e retomar a rotação. O avanço também pausa enquanto o link do slide está em foco. A chamada e o botão ficam à esquerda. A descrição da seção selecionada fica à direita e passa para baixo em telas pequenas. Os textos administráveis da apresentação da home ficam em Sobre o EMAI.
 
 O arquivo `app/public-site.css` reúne a paleta, a tipografia e o layout compartilhados pelas páginas públicas. O Guia usa capa e ações do PDF ao lado da lista de capítulos. O Fórum reúne busca e filtros acima das publicações. Oficinas usa abas para separar solicitação de oficina e inscrição em uma vaga.
+
+O bloco Objetivo do projeto, na seção Sobre o EMAI, usa o texto institucional definido em `projectObjective` no arquivo `lib/content.js`.

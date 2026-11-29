@@ -17,18 +17,13 @@
 .logo-wifi-gradient{opacity:0;transition:opacity .3s ease}
 :is(.emai-logo:hover,a:hover>.emai-logo,a:focus-visible>.emai-logo) .logo-wifi{transform:scale(1.01)}
 :is(.emai-logo:hover,a:hover>.emai-logo,a:focus-visible>.emai-logo) .logo-wifi-gradient{opacity:1}
-:is(.emai-logo:hover,a:hover>.emai-logo,a:focus-visible>.emai-logo,.emai-logo-loading) .logo-stop-one{animation:logo-color-one 3s linear infinite}
-:is(.emai-logo:hover,a:hover>.emai-logo,a:focus-visible>.emai-logo,.emai-logo-loading) .logo-stop-two{animation:logo-color-two 3s linear infinite}
-:is(.emai-logo:hover,a:hover>.emai-logo,a:focus-visible>.emai-logo,.emai-logo-loading) .logo-stop-three{animation:logo-color-three 3s linear infinite}
+:is(.emai-logo:hover,a:hover>.emai-logo,a:focus-visible>.emai-logo) .logo-stop-one{animation:logo-color-one 3s linear infinite}
+:is(.emai-logo:hover,a:hover>.emai-logo,a:focus-visible>.emai-logo) .logo-stop-two{animation:logo-color-two 3s linear infinite}
+:is(.emai-logo:hover,a:hover>.emai-logo,a:focus-visible>.emai-logo) .logo-stop-three{animation:logo-color-three 3s linear infinite}
 @keyframes logo-color-one{0%,100%{stop-color:#2899f5}33%{stop-color:#38d9d0}66%{stop-color:#9470ef}}
 @keyframes logo-color-two{0%,100%{stop-color:#38d9d0}33%{stop-color:#9470ef}66%{stop-color:#2899f5}}
 @keyframes logo-color-three{0%,100%{stop-color:#9470ef}33%{stop-color:#2899f5}66%{stop-color:#38d9d0}}
-.logo-loading-screen{position:fixed;inset:0;z-index:100;display:grid;place-items:center;min-height:100svh;padding:32px;background:var(--paper);color:var(--navy)}
-.logo-loading-screen>.emai-logo{width:min(72vw,520px);height:auto}
-.logo-loading-outline{fill:none;stroke:currentColor;stroke-width:3;stroke-linejoin:round;opacity:.75}
-.logo-fill-reveal{transform:translateY(560px);animation:logo-fill-up 2.8s cubic-bezier(.4,0,.2,1) infinite}
-@keyframes logo-fill-up{0%,8%{transform:translateY(560px)}82%,100%{transform:translateY(0)}}
-@media(prefers-reduced-motion:reduce){.logo-fill-reveal{transform:translateY(280px)}:is(.emai-logo:hover,a:hover>.emai-logo,a:focus-visible>.emai-logo) .logo-wifi{transform:none}}
+@media(prefers-reduced-motion:reduce){:is(.emai-logo:hover,a:hover>.emai-logo,a:focus-visible>.emai-logo) .logo-wifi{transform:none}}
 /* 6. Responsividade: primeiro tablet; depois celular. */
 @media(min-width:1550px){.hero-art{min-height:510px}.hero-copy h1{font-size:67px}}
 @media(max-width:1150px){.container{width:calc(100% - 64px)}.navigation{gap:20px}.brand>span{display:none}.hero-grid{gap:38px}.hero-copy h1{font-size:49px}.hero-art{min-height:465px;padding:27px}.art-message{font-size:46px}.hero-actions{gap:20px}.about-section{gap:50px}.guide-feature-copy{padding:40px 35px}.guide-feature-copy h2{font-size:30px}.guide-page-grid{gap:55px}.form-layout{gap:45px}.admin-sidebar{width:205px}.admin-main{margin-left:205px}.admin-content{padding:30px 25px}.admin-header{padding:20px 25px}.settings-layout{grid-template-columns:1fr}.stat-card{padding:18px}.stat-card>svg{display:none}.admin-workshops-grid{grid-template-columns:1fr}.login-art{padding:45px}.login-form{padding:38px}.workshop-grid{grid-template-columns:repeat(2,1fr)}}
