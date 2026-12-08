@@ -1,7 +1,9 @@
 /* Identidade pública do EMAI, baseada na referência da nova home. */
 .public-site {
-  --accent: #1b62cf;
-  --accent-hover: #124da9;
+  --accent: #00356B;
+  --accent-hover: #00264F;
+  --accent-secondary: #FF9B42;
+  --accent-secondary-hover: #E9852E;
   --canvas: #edeaf3;
   --surface: #f8f7fb;
   --paper: var(--canvas);
@@ -207,7 +209,8 @@
 .public-site .chapter-list { margin-top: 24px; }
 .public-site .chapter-list summary { min-height: 60px; padding: 15px 0; }
 .public-site .chapter-list summary h3 { font-size: 1rem; letter-spacing: -.01em; }
-.public-site .chapter-list summary svg { color: var(--accent); }
+.public-site .chapter-list summary svg,
+.public-site .required { color: var(--accent-secondary); }
 .public-site .chapter-body { padding: 0 32px 20px 0; }
 .public-site .chapter-body p { font-size: 1rem; }
 
