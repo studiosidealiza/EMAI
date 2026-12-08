@@ -234,17 +234,43 @@
 .public-site .empty-icon { color: var(--accent); }
 .public-site .empty p { font-size: 1rem; }
 
-.public-site .tabs { flex-wrap: wrap; gap: 10px; margin-bottom: 28px; padding-bottom: 16px; border-color: var(--line); }
-.public-site .tabs > button {
-  min-height: 46px;
-  padding: 10px 16px;
+.public-site .workshop-toggle {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: min(100%, 470px);
+  padding: 5px;
+  margin-bottom: 28px;
   border: 1px solid var(--line);
+  border-radius: 11px;
+  background: #f2eff7;
+}
+.workshop-toggle-indicator {
+  position: absolute;
+  top: 5px;
+  bottom: 5px;
+  left: 5px;
+  width: calc(50% - 5px);
   border-radius: 8px;
+  background: var(--accent);
+  box-shadow: 0 2px 7px #153f8b30;
+  transition: transform .28s cubic-bezier(.2,.8,.2,1);
+}
+.workshop-toggle-indicator.is-join { transform: translateX(100%); }
+.public-site .workshop-toggle > button {
+  position: relative;
+  z-index: 1;
+  min-height: 46px;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
   font-size: .875rem;
   font-weight: 600;
+  transition: color .2s ease;
 }
-.public-site .tabs > button[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: white; }
-.public-site .tabs .tab-count { display: inline-flex; margin-left: 2px; flex-shrink: 0; }
+.public-site .workshop-toggle > button[aria-selected="true"] { color: #fff; }
 .public-site .form-layout { grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr); gap: clamp(24px, 6vw, 95px); }
 .public-site .form-layout aside > p { margin: 16px 0; max-width: 36ch; font-size: 1rem; line-height: 1.65; }
 .public-site :is(.form-card, .workshop-card, .modal) { border-radius: 12px; background: var(--surface); }
