@@ -13,15 +13,17 @@ export default async function Guide() {
   return (
     <Shell content={content}>
       <PageIntro title="Guia de educação midiática">
-        Combate à desinformação e cidadania digital, com exemplos e atividades para a sala de aula e o dia a dia.
+        Combate à desinformação e cidadania digital, com exemplos e atividades para a sala de aula e o dia a dia. O guia também inclui glossário, referências, leituras complementares e um modelo de pacto de convivência digital para a turma.
       </PageIntro>
       <div className="container section guide-page-grid">
         <aside className="guide-aside">
           <img className="guide-cover" src="/guia-capa.jpg" alt="Capa do guia de educação midiática" />
-          <p>Kleber Lima · Fortaleza, 2026<br />EMAI · BFEAAC · UFC<br />PDF, 49 páginas</p>
-          <div className="guide-actions">
-            <a href="/guia-emai.pdf" target="_blank" rel="noreferrer" className="button primary">Abrir PDF</a>
-            <a href="/guia-emai.pdf" download className="button primary">Baixar PDF</a>
+          <div className="guide-info">
+            <p>Kleber Lima · Fortaleza, 2026<br />EMAI · BFEAAC · UFC<br />PDF, 49 páginas</p>
+            <div className="guide-actions">
+              <a href="/guia-emai.pdf" target="_blank" rel="noreferrer" className="text-link">Abrir PDF</a>
+              <a href="/guia-emai.pdf" download className="text-link">Baixar PDF</a>
+            </div>
           </div>
         </aside>
         <section className="guide-chapters" aria-labelledby="guia-capitulos">
@@ -40,7 +42,6 @@ export default async function Guide() {
               </details>
             ))}
           </div>
-          <p className="guide-extras">O guia também inclui glossário, referências, leituras complementares e um modelo de pacto de convivência digital para a turma.</p>
         </section>
       </div>
     </Shell>

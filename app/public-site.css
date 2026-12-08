@@ -185,27 +185,31 @@
 .public-site .page-intro p { max-width: 610px; margin: 16px 0 0; font-size: 1rem; }
 .public-site .section { padding-block: 28px clamp(68px, 8vw, 112px); }
 .public-site .guide-page-grid {
-  grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr);
-  gap: clamp(32px, 7vw, 105px);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 72px);
   align-items: start;
 }
 .public-site .guide-aside {
-  align-items: flex-start;
-  padding: clamp(20px, 3vw, 40px);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: var(--surface);
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(150px, .9fr);
+  align-items: center;
+  gap: clamp(18px, 3vw, 36px);
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
 }
-.public-site .guide-cover { width: min(100%, 240px); margin: 0; border: 0; box-shadow: 0 8px 18px #22184520; }
-.public-site .guide-aside p { margin: 0; font-size: .875rem; text-align: left; }
-.guide-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.public-site .guide-cover { width: min(100%, 300px); margin: 0; border: 0; box-shadow: 0 8px 18px #22184520; }
+.public-site .guide-info p { margin: 0; font-size: .875rem; text-align: left; line-height: 1.8; }
+.guide-info { display: grid; gap: 22px; justify-items: start; }
+.guide-actions { display: grid; gap: 12px; }
+.public-site .guide-actions .text-link { color: var(--accent-hover); text-decoration: underline; text-underline-offset: 4px; }
 .public-site .chapter-list { margin-top: 24px; }
 .public-site .chapter-list summary { min-height: 60px; padding: 15px 0; }
 .public-site .chapter-list summary h3 { font-size: 1rem; letter-spacing: -.01em; }
 .public-site .chapter-list summary svg { color: var(--accent); }
 .public-site .chapter-body { padding: 0 32px 20px 0; }
 .public-site .chapter-body p { font-size: 1rem; }
-.guide-extras { margin: 24px 0 0; font-size: .875rem; }
 
 .public-site .forum-layout { display: block; }
 .forum-tools { display: grid; gap: 16px; margin: 0 0 26px; }
@@ -271,7 +275,8 @@
   transition: color .2s ease;
 }
 .public-site .workshop-toggle > button[aria-selected="true"] { color: #fff; }
-.public-site .form-layout { grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr); gap: clamp(24px, 6vw, 95px); }
+.public-site .form-layout { grid-template-columns: minmax(0, 1fr); gap: 0; }
+.public-site .form-layout > .form-card { width: min(100%, 960px); justify-self: center; padding: clamp(24px, 4vw, 52px); }
 .public-site .form-layout aside > p { margin: 16px 0; max-width: 36ch; font-size: 1rem; line-height: 1.65; }
 .public-site :is(.form-card, .workshop-card, .modal) { border-radius: 12px; background: var(--surface); }
 .public-site .form-card-heading { margin-bottom: 22px; padding-bottom: 16px; }
@@ -312,8 +317,9 @@
   .public-site .home-hero-arrow-prev { left: -35px; }
   .public-site .home-hero-arrow-next { right: -35px; }
   .public-site :is(.guide-page-grid, .form-layout) { grid-template-columns: minmax(0, 1fr); gap: 36px; }
-  .public-site .guide-aside { width: min(100%, 440px); }
-  .public-site .form-layout aside > p { max-width: 60ch; }
+  .public-site .guide-aside { width: 100%; grid-template-columns: minmax(0, 1fr) minmax(130px, .8fr); gap: 20px; }
+  .public-site .guide-cover { width: min(100%, 280px); }
+  .public-site .form-layout > .form-card { width: 100%; }
 }
 
 @media (max-width: 460px) {
