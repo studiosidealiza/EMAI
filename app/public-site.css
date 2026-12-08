@@ -70,11 +70,14 @@
 .home-hero-content {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  align-items: stretch;
+  grid-template-rows: 1fr;
+  align-items: start;
   gap: clamp(28px, 5vw, 64px);
 }
+.home-hero-main { display: grid; grid-template-rows: minmax(2.28em, auto) 46px; align-content: start; }
 .public-site .home-hero h1 {
   max-inline-size: 23ch;
+  min-height: 2.28em;
   color: #fff;
   font-size: clamp(1.65rem, 2.6vw, 2.45rem);
   font-weight: 400;
@@ -82,12 +85,12 @@
   letter-spacing: -.04em;
 }
 .home-hero h1 strong { font-weight: 800; text-transform: uppercase; }
-.home-hero-main .button { min-width: 150px; margin-top: 28px; color: var(--accent) !important; background: #f0edf5 !important; text-transform: uppercase; }
+.home-hero-main .button { align-self: start; justify-self: start; min-width: 150px; min-height: 42px; margin-top: 28px; color: var(--accent) !important; background: #f0edf5 !important; text-transform: uppercase; }
 .public-site .home-hero-main .button:hover { color: var(--accent-hover); background: #fff; }
 .home-hero-detail {
   align-self: stretch;
   width: 100%;
-  min-height: 100%;
+  min-height: 158px;
   margin-top: 0;
   padding: 12px 0 12px clamp(18px, 2.5vw, 34px);
   border-left: 2px solid #ffffff80;
@@ -263,10 +266,12 @@
   .public-site .navigation { top: 72px; gap: 0; background: var(--surface); }
   .home-hero { width: min(100% - 40px, 640px); min-height: auto; padding: 42px 30px 20px; }
   .home-hero-content, .home-about-content { grid-template-columns: minmax(0, 1fr); gap: 26px; }
-  .home-hero-content { grid-template-rows: minmax(145px, auto) minmax(138px, auto); }
+  .home-hero-content { grid-template-rows: auto auto; }
+  .home-hero-main { grid-template-rows: minmax(2.28em, auto) 46px; }
+  .public-site .home-hero h1 { min-height: 2.28em; }
   .home-hero-controls { margin-top: 10px; }
   .home-hero-controls .home-hero-playback { opacity: 1; pointer-events: auto; transform: none; }
-  .home-hero-detail { min-height: 0; }
+  .home-hero-detail { min-height: 138px; }
   .public-site .home-hero-arrow { width: 32px; }
   .public-site .home-hero-arrow svg { width: 25px; height: 25px; }
   .public-site .home-hero-arrow-prev { left: -35px; }
