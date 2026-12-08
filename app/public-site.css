@@ -72,8 +72,9 @@
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   grid-template-rows: 1fr;
   align-items: start;
-  gap: clamp(28px, 5vw, 64px);
+  column-gap: 0;
 }
+.home-hero-main { padding-right: clamp(24px, 3vw, 42px); }
 .home-hero-main { display: grid; grid-template-rows: minmax(2.28em, auto) 46px; align-content: start; }
 .public-site .home-hero h1 {
   max-inline-size: 23ch;
@@ -88,13 +89,15 @@
 .home-hero-main .button { align-self: start; justify-self: start; min-width: 150px; min-height: 42px; margin-top: 28px; color: var(--accent) !important; background: #f0edf5 !important; text-transform: uppercase; }
 .public-site .home-hero-main .button:hover { color: var(--accent-hover); background: #fff; }
 .home-hero-detail {
+  position: relative;
   align-self: stretch;
   width: 100%;
   min-height: 158px;
   margin-top: 0;
-  padding: 12px 0 12px clamp(18px, 2.5vw, 34px);
-  border-left: 2px solid #ffffff80;
+  padding: 12px 0 12px clamp(28px, 3vw, 42px);
+  border-left: 0;
 }
+.home-hero-detail::before { content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 2px; background: #ffffff80; transform: translateX(-50%); }
 .public-site .home-hero-detail h2 {
   margin-bottom: 11px;
   color: #fff;
@@ -266,6 +269,9 @@
   .public-site .navigation { top: 72px; gap: 0; background: var(--surface); }
   .home-hero { width: min(100% - 40px, 640px); min-height: auto; padding: 42px 30px 20px; }
   .home-hero-content, .home-about-content { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  .home-hero-main { padding-right: 0; }
+  .home-hero-detail { padding-left: 18px; }
+  .home-hero-detail::before { top: 0; bottom: auto; left: 0; width: 100%; height: 2px; transform: none; }
   .home-hero-content { grid-template-rows: auto auto; }
   .home-hero-main { grid-template-rows: minmax(2.28em, auto) 46px; }
   .public-site .home-hero h1 { min-height: 2.28em; }
@@ -286,7 +292,7 @@
   .public-site .home-hero-arrow-prev { left: -27px; }
   .public-site .home-hero-arrow-next { right: -27px; }
   .public-site .home-hero h1 { font-size: clamp(1.55rem, 7vw, 2rem); }
-  .home-hero-detail { padding-left: 16px; }
+  .home-hero-detail { padding: 18px 0 0; }
   .public-site .home-hero-detail p { font-size: .9rem; }
   .public-site .form-row { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .public-site .form-card { padding: 18px; }
