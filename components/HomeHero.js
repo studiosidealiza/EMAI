@@ -45,6 +45,9 @@ export default function HomeHero() {
 
   return (
     <section className="home-hero container" aria-label="Destaques do EMAI">
+      <button type="button" className="home-hero-arrow home-hero-arrow-prev" aria-label="Destaque anterior" onClick={() => setActive((active + slides.length - 1) % slides.length)}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 4-8 8 8 8" /></svg>
+      </button>
       <div className="home-hero-content" id="hero-destaque" aria-live={paused || linkFocused ? 'polite' : 'off'}>
         <div className="home-hero-main">
           <h1>{slide.title}</h1>
@@ -57,8 +60,12 @@ export default function HomeHero() {
           <p>{slide.detail}</p>
         </div>
       </div>
-      <div className="home-hero-controls" role="group" aria-label="Selecionar destaque">
-        <div className="home-hero-dots">
+      <div className="home-hero-controls" role="group" aria-label="Selecionar destaque" onFocus={() => setLinkFocused(true)} onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setLinkFocused(false); }}>
+        <div className="home-hero-pagination">
+          <button type="button" className="home-hero-playback" tabIndex={-1} aria-label={paused ? 'Retomar apresentação automática' : 'Pausar apresentação automática'} aria-controls="hero-destaque" onClick={() => setPaused(value => !value)}>
+            {paused ? <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg> : <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h3v14H8zM15 5h3v14h-3z" /></svg>}
+          </button>
+          <div className="home-hero-dots">
           {slides.map(({ label }, index) => (
             <button
               type="button"
@@ -71,11 +78,12 @@ export default function HomeHero() {
               <span aria-hidden="true" />
             </button>
           ))}
+          </div>
         </div>
-        <button type="button" className="home-hero-playback" aria-controls="hero-destaque" onClick={() => setPaused(value => !value)}>
-          {paused ? 'Retomar' : 'Pausar'}
-        </button>
       </div>
+      <button type="button" className="home-hero-arrow home-hero-arrow-next" aria-label="Próximo destaque" onClick={() => setActive((active + 1) % slides.length)}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8" /></svg>
+      </button>
     </section>
   );
 }
