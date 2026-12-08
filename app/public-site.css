@@ -164,13 +164,16 @@
 .home-hero-arrow-prev { left: calc(-1 * clamp(42px, 5vw, 64px)); }
 .home-hero-arrow-next { right: calc(-1 * clamp(42px, 5vw, 64px)); }
 .home-about { padding-top: clamp(72px, 9vw, 132px); padding-bottom: clamp(64px, 8vw, 120px); }
-.home-about > h2 { margin-bottom: clamp(26px, 4vw, 54px); font-weight: 500; }
+.home-about > h2 { margin-bottom: clamp(26px, 4vw, 54px); font-weight: 700; }
 .home-about-content {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: clamp(28px, 8vw, 120px);
 }
-.public-site .home-about-content h3 { max-width: 26ch; margin-bottom: 20px; font-size: clamp(1.3rem, 2vw, 1.9rem); }
+.public-site .home-about-content h3 { max-width: 26ch; margin-bottom: 20px; font-size: clamp(1.3rem, 2vw, 1.9rem); font-weight: 500; }
+.public-site .home-about :is(p, .home-about-objective h3) { font-weight: 400; }
+.public-site .home-about > h2,
+.public-site .home-about-content h3 { color: var(--ink); }
 .home-about-content p:last-child { margin-bottom: 0; }
 .home-about-objective { max-width: 74ch; margin-top: clamp(32px, 5vw, 56px); }
 .home-about-objective h3 { margin-bottom: 16px; }
