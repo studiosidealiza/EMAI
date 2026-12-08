@@ -1,5 +1,3 @@
-import LogoLoader from '@/components/LogoLoader';
-
 export default function Loading() {
-  return <LogoLoader />;
+  return <main className="page-loading" aria-busy="true" aria-label="Carregando" />;
 }
