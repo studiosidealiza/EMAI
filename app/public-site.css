@@ -169,8 +169,9 @@
 .home-about > h2 { margin-bottom: clamp(26px, 4vw, 54px); font-weight: 700; }
 .home-about-content {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: clamp(28px, 8vw, 120px);
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 820px;
+  gap: 0;
 }
 .public-site .home-about-content h3 { max-width: 26ch; margin-bottom: 20px; font-size: clamp(1.3rem, 2vw, 1.9rem); font-weight: 500; }
 .public-site .home-about :is(p, .home-about-objective h3) { font-weight: 400; }
